@@ -56,6 +56,7 @@ class Game:
         self.score = 0
         self.lives = START_LIVES
         self.game_over = False
+        self.shot_wait = 0
 
     # ---------------- 입력 ----------------
     def handle_events(self):
@@ -96,7 +97,15 @@ class Game:
 
         if self.on_title:
             return
-
+        if pygame.key.get_pressed()[pygame.K_SPACE]:
+            self.shot_wait += 1
+            if self.shot_wait >= 10:
+                self.shot_wait = 0
+                bullet = self.player.shoot()
+                self.bullets.add(bullet)
+                self.all_sprites.add(bullet)
+        else:
+            self.shot_wait = 0
         self.player.update(pygame.key.get_pressed())
         self.bullets.update()
         self.enemies.update()
