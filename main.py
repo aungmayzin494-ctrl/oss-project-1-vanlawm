@@ -56,6 +56,7 @@ class Game:
         self.score = 0
         self.lives = START_LIVES
         self.game_over = False
+        self.bombs = 3
 
     # ---------------- 입력 ----------------
     def handle_events(self):
@@ -75,6 +76,10 @@ class Game:
                     bullet = self.player.shoot()
                     self.bullets.add(bullet)
                     self.all_sprites.add(bullet)
+                elif event.key == pygame.K_b and not self.game_over and self.bombs > 0:
+                    self.bombs -= 1
+                    for enemy in list(self.enemies):
+                        enemy.kill()
                 elif event.key == pygame.K_r and self.game_over:
                     self.reset()
     def handle_title_event(self, event):
@@ -162,6 +167,7 @@ class Game:
             WHITE,
             topleft=(10, 10)
         )
+        self.draw_text(f"BOMB: {self.bombs}", self.font, WHITE, topleft=(10, 50))
         if self.game_over:
             self.draw_game_over()
         pygame.display.flip()
