@@ -4,6 +4,7 @@ import sys
 import pygame
 
 from settings import (
+    FIRE_INTERVAL,
     WIDTH, HEIGHT, FPS, TITLE, HIGHSCORE_FILE,
     ENEMY_SPAWN_MS, START_LIVES, SCORE_PER_ENEMY,
     WHITE, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
@@ -56,6 +57,7 @@ class Game:
         self.score = 0
         self.lives = START_LIVES
         self.game_over = False
+        self.shot_wait = 0
 
     # ---------------- 입력 ----------------
     def handle_events(self):
@@ -96,7 +98,15 @@ class Game:
 
         if self.on_title:
             return
-
+        if pygame.key.get_pressed()[pygame.K_SPACE]:
+            self.shot_wait += 1
+            if self.shot_wait >= FIRE_INTERVAL:
+                self.shot_wait = 0
+                bullet = self.player.shoot()
+                self.bullets.add(bullet)
+                self.all_sprites.add(bullet)
+        else:
+            self.shot_wait = 0
         self.player.update(pygame.key.get_pressed())
         self.bullets.update()
         self.enemies.update()
@@ -172,7 +182,7 @@ class Game:
         self.screen.blit(self.dark_shade, (0, 0))
         self.draw_text(TITLE, self.big_font, YELLOW, center=(cx, 150))
         self.screen.blit(self.player.image, self.player.image.get_rect(center=(cx, 270)))
-        controls = ("LEFT / RIGHT : Move", "SPACE : Shoot", "R : Restart", "ESC : Quit")
+        controls = ("LEFT / RIGHT : Move", "HOLD SPACE : Auto Fire", "R : Restart", "ESC : Quit")
         for i, line in enumerate(controls):
             self.draw_text(line, self.font, WHITE, center=(cx, 370 + i * 34))
         if pygame.time.get_ticks() // 500 % 2 == 0:  # 0.5초마다 깜빡임
