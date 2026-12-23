@@ -4,6 +4,7 @@ import sys
 import pygame
 
 from settings import (
+    START_BOMBS,
     WIDTH, HEIGHT, FPS, TITLE, HIGHSCORE_FILE,
     ENEMY_SPAWN_MS, START_LIVES, SCORE_PER_ENEMY,
     WHITE, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
@@ -56,7 +57,7 @@ class Game:
         self.score = 0
         self.lives = START_LIVES
         self.game_over = False
-        self.bombs = 3
+        self.bombs = START_BOMBS
 
     # ---------------- 입력 ----------------
     def handle_events(self):
@@ -178,7 +179,7 @@ class Game:
         self.screen.blit(self.dark_shade, (0, 0))
         self.draw_text(TITLE, self.big_font, YELLOW, center=(cx, 150))
         self.screen.blit(self.player.image, self.player.image.get_rect(center=(cx, 270)))
-        controls = ("LEFT / RIGHT : Move", "SPACE : Shoot", "R : Restart", "ESC : Quit")
+        controls = ("LEFT / RIGHT : Move", "SPACE : Shoot", "B : Bomb", "R : Restart", "ESC : Quit")
         for i, line in enumerate(controls):
             self.draw_text(line, self.font, WHITE, center=(cx, 370 + i * 34))
         if pygame.time.get_ticks() // 500 % 2 == 0:  # 0.5초마다 깜빡임
